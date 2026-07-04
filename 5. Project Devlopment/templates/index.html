@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduGenie is an AI-powered educational learning assistant that simplifies concept learning, question answering, summarizing, quizzes, and learning path recommendations.">
+    <title>EduGenie – AI Powered Educational Learning Assistant</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3413/3413535.png">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-solid fa-graduation-cap"></i> EduGenie</h1>
+        <p>Your intelligent AI educational assistant. Ask questions, learn concepts, generate quizzes, summarize study materials, and build personalized roadmaps.</p>
+    </header>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <nav class="tabs-navigation" role="tablist">
+            <button class="tab-btn active" id="tab-welcome" onclick="switchTab('welcome')" role="tab" aria-selected="true" aria-controls="content-welcome">
+                <i class="fa-solid fa-house"></i> Home
+            </button>
+            <button class="tab-btn" id="tab-qa" onclick="switchTab('qa')" role="tab" aria-selected="false" aria-controls="content-qa">
+                <i class="fa-solid fa-circle-question"></i> Q&A Assistant
+            </button>
+            <button class="tab-btn" id="tab-explain" onclick="switchTab('explain')" role="tab" aria-selected="false" aria-controls="content-explain">
+                <i class="fa-solid fa-lightbulb"></i> Concept Explainer
+            </button>
+            <button class="tab-btn" id="tab-summarize" onclick="switchTab('summarize')" role="tab" aria-selected="false" aria-controls="content-summarize">
+                <i class="fa-solid fa-compress"></i> Summarizer
+            </button>
+            <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')" role="tab" aria-selected="false" aria-controls="content-quiz">
+                <i class="fa-solid fa-clipboard-question"></i> Quiz Generator
+            </button>
+            <button class="tab-btn" id="tab-recommend" onclick="switchTab('recommend')" role="tab" aria-selected="false" aria-controls="content-recommend">
+                <i class="fa-solid fa-route"></i> Roadmap Planner
+            </button>
+        </nav>
+
+        <!-- Spinner loader -->
+        <div class="spinner-container" id="global-spinner">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Tab contents -->
+
+        <!-- 1. Welcome Section -->
+        <section id="content-welcome" class="tab-content active" role="tabpanel" aria-labelledby="tab-welcome">
+            <div class="welcome-grid">
+                <div class="card">
+                    <h2 class="section-title"><i class="fa-solid fa-sparkles" style="color: #f59e0b;"></i> Welcome to EduGenie</h2>
+                    <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">
+                        EduGenie is a lightweight AI assistant tailored for students, teachers, self-learners, and beginners.
+                        Choose a feature below to accelerate your learning:
+                    </p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item" onclick="switchTab('qa')">
+                            <span class="feature-icon" style="color: #3b82f6;"><i class="fa-solid fa-comments"></i></span>
+                            <h3>Intelligent Q&A</h3>
+                            <p>Ask any educational question and receive clear answers immediately.</p>
+                        </div>
+                        <div class="feature-item" onclick="switchTab('explain')">
+                            <span class="feature-icon" style="color: #f59e0b;"><i class="fa-solid fa-brain"></i></span>
+                            <h3>Concept Explainer</h3>
+                            <p>Explain complex topics in simple vocabulary (powered by LaMini-Flan-T5).</p>
+                        </div>
+                        <div class="feature-item" onclick="switchTab('summarize')">
+                            <span class="feature-icon" style="color: #10b981;"><i class="fa-solid fa-file-contract"></i></span>
+                            <h3>Text Summarizer</h3>
+                            <p>Paste long educational articles and get short summaries in simple terms.</p>
+                        </div>
+                        <div class="feature-item" onclick="switchTab('quiz')">
+                            <span class="feature-icon" style="color: #8b5cf6;"><i class="fa-solid fa-list-check"></i></span>
+                            <h3>Quiz Generator</h3>
+                            <p>Test your knowledge with 5 multiple-choice questions on any topic.</p>
+                        </div>
+                        <div class="feature-item" onclick="switchTab('recommend')" style="grid-column: span 2;">
+                            <span class="feature-icon" style="color: #ef4444;"><i class="fa-solid fa-compass"></i></span>
+                            <h3>Personalized Learning Roadmap</h3>
+                            <p>Generate roadmap pathways with study resources from beginner to advanced.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent History sidebar -->
+                <div class="history-card">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Queries</h2>
+                    <ul class="history-list" id="history-container">
+                        {% if history %}
+                            {% for item in history|reverse %}
+                                <li class="history-item" onclick="viewHistoryItem({{ loop.index0 }}, '{{ item.module }}', '{{ item.query|escape }}')">
+                                    <span class="history-tag {{ item.module|lower }}">{{ item.module }}</span>
+                                    <div class="history-query">{{ item.query }}</div>
+                                    <div class="history-time">{{ item.time[:16].replace('T', ' ') }}</div>
+                                </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="history-empty">No history available yet. Start asking queries!</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Question Answering Section -->
+        <section id="content-qa" class="tab-content" role="tabpanel" aria-labelledby="tab-qa">
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-circle-question" style="color: #3b82f6;"></i> Intelligent Q&A</h2>
+                <form id="form-qa" onsubmit="submitForm(event, '/ask', 'qa')">
+                    <div class="form-group">
+                        <label for="input-qa-question">Enter your educational question:</label>
+                        <textarea id="input-qa-question" placeholder="e.g., Which is the largest ocean?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btn-qa">
+                        <i class="fa-solid fa-paper-plane"></i> Get Answer
+                    </button>
+                </form>
+
+                <div class="result-card" id="result-qa">
+                    <h4><i class="fa-solid fa-circle-info"></i> Answer:</h4>
+                    <div class="result-content" id="result-content-qa"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Explanation Section -->
+        <section id="content-explain" class="tab-content" role="tabpanel" aria-labelledby="tab-explain">
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-lightbulb" style="color: #f59e0b;"></i> Concept Explainer</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                    This module uses the local <strong>LaMini-Flan-T5-248M</strong> model to provide simple, beginner-friendly explanations. 
+                    No difficult vocabulary is used.
+                </p>
+                <form id="form-explain" onsubmit="submitForm(event, '/explain', 'explain')">
+                    <div class="form-group">
+                        <label for="input-explain-topic">Enter the topic/concept you want explained:</label>
+                        <input type="text" id="input-explain-topic" placeholder="e.g., Quantum Computing" required>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btn-explain">
+                        <i class="fa-solid fa-gears"></i> Explain Concept
+                    </button>
+                </form>
+
+                <div class="result-card" id="result-explain">
+                    <h4><i class="fa-solid fa-circle-info"></i> Explanation:</h4>
+                    <div class="result-content" id="result-content-explain"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Summarization Section -->
+        <section id="content-summarize" class="tab-content" role="tabpanel" aria-labelledby="tab-summarize">
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-compress" style="color: #10b981;"></i> Educational Text Summarizer</h2>
+                <form id="form-summarize" onsubmit="submitForm(event, '/summarize', 'summarize')">
+                    <div class="form-group">
+                        <label for="input-summarize-text">Paste the educational paragraph/text to summarize:</label>
+                        <textarea id="input-summarize-text" placeholder="Paste your text here (minimum 20 characters)..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btn-summarize">
+                        <i class="fa-solid fa-file-lines"></i> Summarize Text
+                    </button>
+                </form>
+
+                <div class="result-card" id="result-summarize">
+                    <h4><i class="fa-solid fa-circle-info"></i> Summary:</h4>
+                    <div class="result-content" id="result-content-summarize"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Quiz Generator Section -->
+        <section id="content-quiz" class="tab-content" role="tabpanel" aria-labelledby="tab-quiz">
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-clipboard-question" style="color: #8b5cf6;"></i> Interactive Quiz Generator</h2>
+                <form id="form-quiz" onsubmit="submitQuizForm(event)">
+                    <div class="form-group">
+                        <label for="input-quiz-topic">Enter topic for the quiz:</label>
+                        <input type="text" id="input-quiz-topic" placeholder="e.g., Pythagoras Theorem" required>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btn-quiz">
+                        <i class="fa-solid fa-rotate"></i> Generate 5-Question Quiz
+                    </button>
+                </form>
+
+                <div class="result-card" id="result-quiz" style="border-left-color: #8b5cf6; padding: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-clipboard-check"></i> Practice Quiz</h3>
+                    <div class="quiz-container" id="quiz-questions-box"></div>
+                    <button onclick="checkQuizAnswers()" class="btn-submit check-quiz-btn" id="btn-check-quiz" style="display:none;">
+                        <i class="fa-solid fa-circle-check"></i> Check Answers
+                    </button>
+                    <div id="quiz-score-card" style="margin-top: 1.5rem; text-align: center; font-size: 1.2rem; font-weight: 600; display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Learning Recommendation Section -->
+        <section id="content-recommend" class="tab-content" role="tabpanel" aria-labelledby="tab-recommend">
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-route" style="color: #ef4444;"></i> Personalized Learning Roadmap</h2>
+                <form id="form-recommend" onsubmit="submitForm(event, '/recommend', 'recommend')">
+                    <div class="form-group">
+                        <label for="input-recommend-topic">Enter the topic/skill you want to study:</label>
+                        <input type="text" id="input-recommend-topic" placeholder="e.g., SQL" required>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btn-recommend">
+                        <i class="fa-solid fa-map-location-dot"></i> Generate Learning Roadmap
+                    </button>
+                </form>
+
+                <div class="result-card" id="result-recommend" style="border-left-color: #ef4444;">
+                    <h4><i class="fa-solid fa-map"></i> Recommended Roadmap:</h4>
+                    <div class="result-content roadmap-md" id="result-content-recommend"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Global variables
+        let currentQuizData = [];
+        // Map history templates from jinja
+        let localHistory = [];
+
+        // Add dummy objects dynamically on load
+        window.addEventListener("DOMContentLoaded", () => {
+            fetchHistory();
+        });
+
+        async function fetchHistory() {
+            try {
+                const response = await fetch("/history");
+                if (response.ok) {
+                    const data = await response.json();
+                    localHistory = data;
+                    renderHistorySidebar(data);
+                }
+            } catch (e) {
+                console.error("Error loading history: ", e);
+            }
+        }
+
+        function renderHistorySidebar(history) {
+            const container = document.getElementById("history-container");
+            if (!container) return;
+            
+            if (!history || history.length === 0) {
+                container.innerHTML = `<li class="history-empty">No history available yet. Start asking queries!</li>`;
+                return;
+            }
+
+            // Show last 7 items, reversed (newest first)
+            const recent = history.slice().reverse().slice(0, 7);
+            
+            container.innerHTML = recent.map((item, idx) => {
+                const timeString = item.time ? item.time.substring(0, 16).replace('T', ' ') : '';
+                const queryText = item.query ? item.query.replace(/[\u00A0-\u9999<>\&]/g, i => '&#'+i.charCodeAt(0)+';') : '';
+                const moduleName = item.module === "QA" ? "QA" : item.module === "Summarizer" ? "Summarizer" : item.module;
+                const moduleClass = item.module.toLowerCase();
+                
+                return `
+                    <li class="history-item" onclick="handleHistoryClick(${idx}, '${item.module}', \`${encodeURIComponent(item.query)}\`)">
+                        <span class="history-tag ${moduleClass}">${moduleName}</span>
+                        <div class="history-query">${queryText}</div>
+                        <div class="history-time">${timeString}</div>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // Tab switcher function
+        function switchTab(tabName) {
+            // Remove active classes
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.remove("active");
+                btn.setAttribute("aria-selected", "false");
+            });
+            document.querySelectorAll(".tab-content").forEach(content => content.classList.remove("active"));
+
+            // Add active classes
+            let selectedTab = document.getElementById(`tab-${tabName}`);
+            if (selectedTab) {
+                selectedTab.classList.add("active");
+                selectedTab.setAttribute("aria-selected", "true");
+            }
+            
+            let selectedContent = document.getElementById(`content-${tabName}`);
+            if (selectedContent) {
+                selectedContent.classList.add("active");
+            }
+        }
+
+        // Submit standard text modules
+        async function submitForm(event, endpoint, type) {
+            if (event) event.preventDefault();
+            
+            let inputField;
+            let payload = {};
+            
+            if (type === 'qa') {
+                inputField = document.getElementById("input-qa-question");
+                payload = { question: inputField.value };
+            } else if (type === 'explain') {
+                inputField = document.getElementById("input-explain-topic");
+                payload = { topic: inputField.value };
+            } else if (type === 'summarize') {
+                inputField = document.getElementById("input-summarize-text");
+                payload = { text: inputField.value };
+            } else if (type === 'recommend') {
+                inputField = document.getElementById("input-recommend-topic");
+                payload = { topic: inputField.value };
+            }
+
+            const button = document.getElementById(`btn-${type}`);
+            const resultBox = document.getElementById(`result-${type}`);
+            const resultContent = document.getElementById(`result-content-${type}`);
+            const spinner = document.getElementById("global-spinner");
+
+            if (button) button.disabled = true;
+            spinner.style.display = "flex";
+            if (resultBox) resultBox.style.display = "none";
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    if (type === 'recommend') {
+                        // Render roadmap markdown to HTML using marked.js
+                        resultContent.innerHTML = marked.parse(data.response);
+                    } else {
+                        resultContent.innerText = data.response;
+                    }
+                    resultBox.style.display = "block";
+                    fetchHistory();
+                } else {
+                    alert(`Error: ${data.detail || "An error occurred"}`);
+                }
+            } catch (err) {
+                alert(`Network error: ${err.message}. Please verify the backend is running.`);
+            } finally {
+                if (button) button.disabled = false;
+                spinner.style.display = "none";
+            }
+        }
+
+        // Submit Quiz Generator
+        async function submitQuizForm(event) {
+            if (event) event.preventDefault();
+
+            const inputField = document.getElementById("input-quiz-topic");
+            const topic = inputField.value;
+            const button = document.getElementById("btn-quiz");
+            const resultBox = document.getElementById("result-quiz");
+            const spinner = document.getElementById("global-spinner");
+            const questionsBox = document.getElementById("quiz-questions-box");
+            const checkBtn = document.getElementById("btn-check-quiz");
+            const scoreCard = document.getElementById("quiz-score-card");
+
+            button.disabled = true;
+            spinner.style.display = "flex";
+            resultBox.style.display = "none";
+            checkBtn.style.display = "none";
+            scoreCard.style.display = "none";
+            questionsBox.innerHTML = "";
+
+            try {
+                const response = await fetch("/quiz", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic: topic })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentQuizData = data.response;
+                    renderQuiz(data.response);
+                    resultBox.style.display = "block";
+                    checkBtn.style.display = "inline-flex";
+                    fetchHistory();
+                } else {
+                    alert(`Error: ${data.detail || "An error occurred"}`);
+                }
+            } catch (err) {
+                alert(`Network error: ${err.message}. Please verify the backend is running.`);
+            } finally {
+                button.disabled = false;
+                spinner.style.display = "none";
+            }
+        }
+
+        function renderQuiz(questions) {
+            const box = document.getElementById("quiz-questions-box");
+            box.innerHTML = questions.map((q, qIdx) => {
+                return `
+                    <div class="quiz-question-card" id="q-card-${qIdx}">
+                        <div class="quiz-q-text">${qIdx + 1}. ${q.question}</div>
+                        <div class="quiz-options">
+                            <button type="button" class="option-btn" onclick="selectQuizOption(${qIdx}, 'A')" id="q-${qIdx}-opt-A">
+                                <span class="option-letter">A</span> ${q.option_a}
+                            </button>
+                            <button type="button" class="option-btn" onclick="selectQuizOption(${qIdx}, 'B')" id="q-${qIdx}-opt-B">
+                                <span class="option-letter">B</span> ${q.option_b}
+                            </button>
+                            <button type="button" class="option-btn" onclick="selectQuizOption(${qIdx}, 'C')" id="q-${qIdx}-opt-C">
+                                <span class="option-letter">C</span> ${q.option_c}
+                            </button>
+                            <button type="button" class="option-btn" onclick="selectQuizOption(${qIdx}, 'D')" id="q-${qIdx}-opt-D">
+                                <span class="option-letter">D</span> ${q.option_d}
+                            </button>
+                        </div>
+                        <div class="quiz-feedback" id="feedback-${qIdx}"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectQuizOption(qIdx, optionLetter) {
+            // Remove selection class from all option buttons in this question
+            document.querySelectorAll(`[id^="q-${qIdx}-opt-"]`).forEach(btn => {
+                btn.classList.remove("selected");
+            });
+            
+            // Add selection class to clicked option
+            const selectedBtn = document.getElementById(`q-${qIdx}-opt-${optionLetter}`);
+            if (selectedBtn) {
+                selectedBtn.classList.add("selected");
+            }
+        }
+
+        function checkQuizAnswers() {
+            let score = 0;
+            let total = currentQuizData.length;
+            let allAnswered = true;
+
+            currentQuizData.forEach((q, qIdx) => {
+                const feedbackDiv = document.getElementById(`feedback-${qIdx}`);
+                feedbackDiv.style.display = "none";
+                feedbackDiv.className = "quiz-feedback";
+
+                // Find selected option
+                let selected = null;
+                const letters = ['A', 'B', 'C', 'D'];
+                letters.forEach(letter => {
+                    if (document.getElementById(`q-${qIdx}-opt-${letter}`).classList.contains("selected")) {
+                        selected = letter;
+                    }
+                });
+
+                if (!selected) {
+                    allAnswered = false;
+                }
+            });
+
+            if (!allAnswered) {
+                alert("Please answer all questions before checking answers.");
+                return;
+            }
+
+            currentQuizData.forEach((q, qIdx) => {
+                const feedbackDiv = document.getElementById(`feedback-${qIdx}`);
+                const letters = ['A', 'B', 'C', 'D'];
+                let selected = null;
+                letters.forEach(letter => {
+                    if (document.getElementById(`q-${qIdx}-opt-${letter}`).classList.contains("selected")) {
+                        selected = letter;
+                    }
+                });
+
+                const correct = q.correct_answer.toUpperCase().trim();
+                
+                // Reset standard borders
+                letters.forEach(letter => {
+                    const btn = document.getElementById(`q-${qIdx}-opt-${letter}`);
+                    btn.style.border = "";
+                });
+
+                if (selected === correct) {
+                    score++;
+                    feedbackDiv.innerText = "✓ Correct!";
+                    feedbackDiv.classList.add("correct");
+                    document.getElementById(`q-${qIdx}-opt-${selected}`).style.border = "2px solid var(--success-color)";
+                } else {
+                    const correctText = q[`option_${correct.toLowerCase()}`] || q.correct_answer;
+                    feedbackDiv.innerHTML = `✗ Incorrect. <br>Correct Answer: Option ${correct} - ${correctText}`;
+                    feedbackDiv.classList.add("incorrect");
+                    document.getElementById(`q-${qIdx}-opt-${selected}`).style.border = "2px solid var(--error-color)";
+                    document.getElementById(`q-${qIdx}-opt-${correct}`).style.border = "2px solid var(--success-color)";
+                }
+            });
+
+            const scoreCard = document.getElementById("quiz-score-card");
+            scoreCard.innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b;"></i> You scored ${score} out of ${total}! (${Math.round((score/total)*100)}%)`;
+            scoreCard.style.display = "block";
+            scoreCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Handles sidebar history item click
+        function handleHistoryClick(idx, module, urlEncodedQuery) {
+            const query = decodeURIComponent(urlEncodedQuery);
+            
+            if (module === "QA") {
+                switchTab("qa");
+                document.getElementById("input-qa-question").value = query;
+            } else if (module === "Explanation") {
+                switchTab("explain");
+                document.getElementById("input-explain-topic").value = query;
+            } else if (module === "Summarizer") {
+                switchTab("summarize");
+                document.getElementById("input-summarize-text").value = query;
+            } else if (module === "Quiz") {
+                switchTab("quiz");
+                document.getElementById("input-quiz-topic").value = query;
+            } else if (module === "Recommendation") {
+                switchTab("recommend");
+                document.getElementById("input-recommend-topic").value = query;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+[
+    {
+        "ResponseID": "63a4a5e6-de23-4c27-9a16-9547d93c4d9d",
+        "QueryID": "6c628a5a-cfc1-4871-a7ad-32c2101d71c0",
+        "ResponseText": "Paris"
+    },
+    {
+        "ResponseID": "a1866647-10d0-445c-92a1-d30fe4c03eba",
+        "QueryID": "3aaae9e7-af6f-46b9-8259-dc0cb8c28a49",
+        "ResponseText": "(Local model failed; generated via Gemini Fallback)\n\nImagine you have a giant, super organized digital filing cabinet or a smart spreadsheet full of information.\n\n**SQL** is like the special language you use to talk to this filing cabinet.\n\nYou use SQL to:\n*   **Ask for specific pieces of info:** Like saying, \"Show me all the customers who bought a red car.\"\n*   **Put in new info:** Add a new customer.\n*   **Change existing info:** Update a customer's address.\n*   **Take some info out:** Remove an old product.\n\nIt's the standard way to manage and get data from these digital storage places."
+    },
+    {
+        "ResponseID": "4534e046-5e8a-4cb4-a5b1-3d97979d3e95",
+        "QueryID": "d59ee9e2-7cf2-4a59-bebb-e8a7275e2029",
+        "ResponseText": "Pacific Ocean"
+    },
+    {
+        "ResponseID": "a7e3d403-5ab4-4f89-b093-b9a2d6bfd9c1",
+        "QueryID": "2f80b25f-fefd-48a1-a092-b52451c439a5",
+        "ResponseText": "Photosynthesis is the way plants, algae, and some bacteria use sunlight to create their own energy. They change the sun's energy into a usable chemical form, which they store in sugar molecules made from carbon dioxide and water."
+    },
+    {
+        "ResponseID": "7bc27302-d987-43de-ab97-9d7c5556d585",
+        "QueryID": "7e1e9277-d8df-46fa-a1f4-93e012e2b37e",
+        "ResponseText": "(Local model failed; generated via Gemini Fallback)\n\nImagine you want to tell a computer what to do.\n\n**Python** is like a special language you can use, and computers understand it.\n\nYou write down a list of steps, like a simple recipe, and the computer follows them exactly.\n\nPeople love Python because it's quite easy to learn and read. You can use it to make all sorts of cool things:\n\n*   Build websites\n*   Create games\n*   Help with complicated numbers\n*   Even make computers do smart things all by themselves!"
+    },
+    {
+        "ResponseID": "2fb462a9-580e-4ab5-ad24-4694f79e08d1",
+        "QueryID": "6ef18614-92d9-435a-bae5-6ac55ef971b5",
+        "ResponseText": "Generated 6 ideas."
+    },
+    {
+        "ResponseID": "c5d54c00-baf8-4fe0-bed4-8f1eb5770d42",
+        "QueryID": "784913c7-426c-46cd-949f-eea7d08150f4",
+        "ResponseText": "Prioritized into 3 final concepts."
+    }
+]

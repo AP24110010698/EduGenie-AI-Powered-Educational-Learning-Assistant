@@ -1,0 +1,76 @@
+{
+    "date": "15 March 2024",
+    "team_id": "team-xyz-123",
+    "project_name": "Smart Traffic Bridge Project",
+    "max_marks": "3 Marks",
+    "step1_rows": [
+        {
+            "s_no": 1,
+            "team_member": "Rohan",
+            "idea": "Dynamic Lane Configuration based on Real-time Traffic Flow to optimize congestion during peak hours using overhead sensors and digital signage.",
+            "category": "Data",
+            "group_no": 1
+        },
+        {
+            "s_no": 2,
+            "team_member": "Vikram",
+            "idea": "Predictive Maintenance System with embedded Structural Health Monitoring (SHM) sensors to detect stress, vibration, and material fatigue, predicting repair needs before failures.",
+            "category": "Sensors",
+            "group_no": 2
+        },
+        {
+            "s_no": 3,
+            "team_member": "Priya",
+            "idea": "Integrated Emergency Vehicle Prioritization System that automatically detects approaching emergency vehicles and clears traffic ahead using smart signals and dynamic bridge lighting.",
+            "category": "Safety",
+            "group_no": 1
+        },
+        {
+            "s_no": 4,
+            "team_member": "Sneha",
+            "idea": "Pedestrian and Cyclist Safety & Engagement System with AI vision to detect crossings, alert drivers, and provide real-time air quality or bridge usage data via interactive displays.",
+            "category": "UX",
+            "group_no": 3
+        },
+        {
+            "s_no": 5,
+            "team_member": "Aarav",
+            "idea": "Autonomous Drone-based Inspection & Data Collection for regular visual, thermal, and 3D structural mapping, automatically flagging anomalies for detailed engineering review.",
+            "category": "IoT",
+            "group_no": 2
+        },
+        {
+            "s_no": 6,
+            "team_member": "Lakshmi",
+            "idea": "Energy Harvesting & Self-Sustaining Bridge Infrastructure integrating piezoelectric generators from traffic vibrations and solar panels to power all bridge sensors, lighting, and communication.",
+            "category": "Civil",
+            "group_no": 3
+        }
+    ],
+    "step2_rows": [
+        {
+            "group_no": 1,
+            "final_idea": "Intelligent Traffic Management and Emergency Prioritization System: Dynamically reconfigures lanes and signal timings based on real-time traffic flow and prioritizes emergency vehicles using overhead sensors, smart signals, and digital signage to optimize congestion and enhance safety.",
+            "feasibility": "High",
+            "importance": "High",
+            "priority": "High",
+            "selected": "Yes"
+        },
+        {
+            "group_no": 2,
+            "final_idea": "Comprehensive Bridge Health Monitoring & Predictive Maintenance: Integrates embedded Structural Health Monitoring (SHM) sensors with autonomous drone-based inspections (visual, thermal, 3D mapping) to detect structural anomalies, predict maintenance needs, and prevent failures.",
+            "feasibility": "Medium",
+            "importance": "High",
+            "priority": "High",
+            "selected": "No"
+        },
+        {
+            "group_no": 3,
+            "final_idea": "Sustainable & User-Centric Bridge: Implements energy harvesting (piezoelectric, solar) to power bridge systems, including an AI-vision-based pedestrian/cyclist safety and engagement system that detects crossings, alerts drivers, and provides environmental data via interactive displays.",
+            "feasibility": "Medium",
+            "importance": "Medium",
+            "priority": "Medium",
+            "selected": "No"
+        }
+    ]
+}

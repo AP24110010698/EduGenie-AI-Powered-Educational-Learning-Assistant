@@ -1,0 +1,100 @@
+[
+    {
+        "QueryID": "859008a6-b91f-4fe9-9c66-21f928e5c698",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "what is color",
+        "Timestamp": "2026-06-30T12:17:11.679372"
+    },
+    {
+        "QueryID": "5d6f0c43-03f1-42cb-8e5f-0dcd6600b99d",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "what is color",
+        "Timestamp": "2026-06-30T12:19:07.824523"
+    },
+    {
+        "QueryID": "f3c53996-4074-455f-9543-62b53bf1d42c",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "What is the capital of France?",
+        "Timestamp": "2026-06-30T12:20:20.491740"
+    },
+    {
+        "QueryID": "3c40a77a-bbde-4499-b2bd-76755bac5524",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "Largest ocean",
+        "Timestamp": "2026-06-30T12:20:53.395485"
+    },
+    {
+        "QueryID": "a5c409e1-dc59-4e67-bae7-69e59ed598b8",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "What is the capital of France?",
+        "Timestamp": "2026-06-30T12:21:41.175621"
+    },
+    {
+        "QueryID": "8c33b2ed-097e-4053-8478-e883887323dc",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "Largest ocean",
+        "Timestamp": "2026-06-30T12:23:03.492947"
+    },
+    {
+        "QueryID": "fa464a9d-645e-46a6-8f7a-dd665845e855",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "What is the capital of France?",
+        "Timestamp": "2026-06-30T12:24:17.188177"
+    },
+    {
+        "QueryID": "6c628a5a-cfc1-4871-a7ad-32c2101d71c0",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "What is the capital of France?",
+        "Timestamp": "2026-06-30T12:25:25.208438"
+    },
+    {
+        "QueryID": "3aaae9e7-af6f-46b9-8259-dc0cb8c28a49",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "Explanation",
+        "QueryText": "SQL",
+        "Timestamp": "2026-06-30T12:25:30.969361"
+    },
+    {
+        "QueryID": "d59ee9e2-7cf2-4a59-bebb-e8a7275e2029",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "QA",
+        "QueryText": "Largest ocean",
+        "Timestamp": "2026-06-30T12:26:15.211603"
+    },
+    {
+        "QueryID": "2f80b25f-fefd-48a1-a092-b52451c439a5",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "Summarization",
+        "QueryText": "Photosynthesis is the process used by plants, algae and certain bacteria to harness energy from sunl...",
+        "Timestamp": "2026-06-30T12:26:24.391491"
+    },
+    {
+        "QueryID": "7e1e9277-d8df-46fa-a1f4-93e012e2b37e",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "Explanation",
+        "QueryText": "python",
+        "Timestamp": "2026-06-30T12:30:14.596723"
+    },
+    {
+        "QueryID": "6ef18614-92d9-435a-bae5-6ac55ef971b5",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "BrainstormGenerate",
+        "QueryText": "Smart Traffic Bridge",
+        "Timestamp": "2026-07-03T15:16:50.471695"
+    },
+    {
+        "QueryID": "784913c7-426c-46cd-949f-eea7d08150f4",
+        "UserID": "5bcae5f7-53f6-40f5-9883-6c8929226f54",
+        "QueryType": "BrainstormPrioritize",
+        "QueryText": "Prioritize 6 ideas",
+        "Timestamp": "2026-07-03T15:17:03.726235"
+    }
+]

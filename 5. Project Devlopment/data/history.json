@@ -1,0 +1,118 @@
+[
+    {
+        "module": "QA",
+        "query": "Largest ocean",
+        "response": "The Pacific Ocean is the largest and deepest of Earth's oceanic divisions.",
+        "time": "2026-06-30T11:42:34.000Z"
+    },
+    {
+        "module": "QA",
+        "query": "What is the capital of France?",
+        "response": "Paris",
+        "time": "2026-06-30T12:25:27.647313"
+    },
+    {
+        "module": "Explanation",
+        "query": "SQL",
+        "response": "(Local model failed; generated via Gemini Fallback)\n\nImagine you have a giant, super organized digital filing cabinet or a smart spreadsheet full of information.\n\n**SQL** is like the special language you use to talk to this filing cabinet.\n\nYou use SQL to:\n*   **Ask for specific pieces of info:** Like saying, \"Show me all the customers who bought a red car.\"\n*   **Put in new info:** Add a new customer.\n*   **Change existing info:** Update a customer's address.\n*   **Take some info out:** Remove an old product.\n\nIt's the standard way to manage and get data from these digital storage places.",
+        "time": "2026-06-30T12:26:15.199745"
+    },
+    {
+        "module": "QA",
+        "query": "Largest ocean",
+        "response": "Pacific Ocean",
+        "time": "2026-06-30T12:26:17.859822"
+    },
+    {
+        "module": "Summarizer",
+        "query": "Photosynthesis is the process used by plants, algae and certain bacteria to harness energy from sunl...",
+        "response": "Photosynthesis is the way plants, algae, and some bacteria use sunlight to create their own energy. They change the sun's energy into a usable chemical form, which they store in sugar molecules made from carbon dioxide and water.",
+        "time": "2026-06-30T12:26:29.678853"
+    },
+    {
+        "module": "Explanation",
+        "query": "python",
+        "response": "(Local model failed; generated via Gemini Fallback)\n\nImagine you want to tell a computer what to do.\n\n**Python** is like a special language you can use, and computers understand it.\n\nYou write down a list of steps, like a simple recipe, and the computer follows them exactly.\n\nPeople love Python because it's quite easy to learn and read. You can use it to make all sorts of cool things:\n\n*   Build websites\n*   Create games\n*   Help with complicated numbers\n*   Even make computers do smart things all by themselves!",
+        "time": "2026-06-30T12:30:30.528339"
+    },
+    {
+        "module": "Brainstorm",
+        "query": "Generate ideas for: Smart Traffic Bridge",
+        "response": [
+            {
+                "s_no": 1,
+                "team_member": "Rohan",
+                "idea": "Dynamic Lane Configuration based on Real-time Traffic Flow to optimize congestion during peak hours using overhead sensors and digital signage.",
+                "category": "Data",
+                "group_no": 1
+            },
+            {
+                "s_no": 2,
+                "team_member": "Vikram",
+                "idea": "Predictive Maintenance System with embedded Structural Health Monitoring (SHM) sensors to detect stress, vibration, and material fatigue, predicting repair needs before failures.",
+                "category": "Sensors",
+                "group_no": 2
+            },
+            {
+                "s_no": 3,
+                "team_member": "Priya",
+                "idea": "Integrated Emergency Vehicle Prioritization System that automatically detects approaching emergency vehicles and clears traffic ahead using smart signals and dynamic bridge lighting.",
+                "category": "Safety",
+                "group_no": 1
+            },
+            {
+                "s_no": 4,
+                "team_member": "Sneha",
+                "idea": "Pedestrian and Cyclist Safety & Engagement System with AI vision to detect crossings, alert drivers, and provide real-time air quality or bridge usage data via interactive displays.",
+                "category": "UX",
+                "group_no": 3
+            },
+            {
+                "s_no": 5,
+                "team_member": "Aarav",
+                "idea": "Autonomous Drone-based Inspection & Data Collection for regular visual, thermal, and 3D structural mapping, automatically flagging anomalies for detailed engineering review.",
+                "category": "IoT",
+                "group_no": 2
+            },
+            {
+                "s_no": 6,
+                "team_member": "Lakshmi",
+                "idea": "Energy Harvesting & Self-Sustaining Bridge Infrastructure integrating piezoelectric generators from traffic vibrations and solar panels to power all bridge sensors, lighting, and communication.",
+                "category": "Civil",
+                "group_no": 3
+            }
+        ],
+        "time": "2026-07-03T15:17:03.700851"
+    },
+    {
+        "module": "Prioritization",
+        "query": "Prioritize ideas",
+        "response": [
+            {
+                "group_no": 1,
+                "final_idea": "Intelligent Traffic Management and Emergency Prioritization System: Dynamically reconfigures lanes and signal timings based on real-time traffic flow and prioritizes emergency vehicles using overhead sensors, smart signals, and digital signage to optimize congestion and enhance safety.",
+                "feasibility": "High",
+                "importance": "High",
+                "priority": "High",
+                "selected": "Yes"
+            },
+            {
+                "group_no": 2,
+                "final_idea": "Comprehensive Bridge Health Monitoring & Predictive Maintenance: Integrates embedded Structural Health Monitoring (SHM) sensors with autonomous drone-based inspections (visual, thermal, 3D mapping) to detect structural anomalies, predict maintenance needs, and prevent failures.",
+                "feasibility": "Medium",
+                "importance": "High",
+                "priority": "High",
+                "selected": "No"
+            },
+            {
+                "group_no": 3,
+                "final_idea": "Sustainable & User-Centric Bridge: Implements energy harvesting (piezoelectric, solar) to power bridge systems, including an AI-vision-based pedestrian/cyclist safety and engagement system that detects crossings, alerts drivers, and provides environmental data via interactive displays.",
+                "feasibility": "Medium",
+                "importance": "Medium",
+                "priority": "Medium",
+                "selected": "No"
+            }
+        ],
+        "time": "2026-07-03T15:17:15.925893"
+    }
+]
